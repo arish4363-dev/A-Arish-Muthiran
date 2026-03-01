@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shopping Cart - Aura Royal Sparkle</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700&family=Montserrat:wght@300;400;500;600&display=swap"
+        rel="stylesheet">
+    <!-- FontAwesome icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- CSS -->
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        .cart-container {
+            display: flex;
+            gap: 40px;
+            margin: 40px 0;
+            align-items: flex-start;
+        }
+
+        .cart-items {
+            flex-grow: 1;
+        }
+
+        .cart-item {
+            display: flex;
+            align-items: center;
+            padding: 20px;
+            border-bottom: 1px solid var(--clr-gray-light);
+            background: var(--clr-white);
+            margin-bottom: 15px;
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+            gap: 20px;
+        }
+
+        .cart-item-img {
+            width: 100px;
+            height: 100px;
+            object-fit: cover;
+            border-radius: var(--radius);
+        }
+
+        .cart-item-details {
+            flex-grow: 1;
+        }
+
+        .cart-item-title {
+            font-family: var(--font-heading);
+            font-size: 1.1rem;
+            margin-bottom: 5px;
+        }
+
+        .cart-item-price {
+            color: var(--clr-gold);
+            font-weight: 500;
+            margin-bottom: 10px;
+        }
+
+        .quantity-controls {
+            display: flex;
+            align-items: center;
+            border: 1px solid var(--clr-gray-light);
+            border-radius: var(--radius);
+            width: fit-content;
+        }
+
+        .qty-btn {
+            background: none;
+            border: none;
+            padding: 5px 10px;
+            cursor: pointer;
+            font-size: 1rem;
+            color: var(--clr-charcoal);
+        }
+
+        .qty-btn:hover {
+            background: var(--clr-cream);
+        }
+
+        .qty-input {
+            width: 40px;
+            text-align: center;
+            border: none;
+            border-left: 1px solid var(--clr-gray-light);
+            border-right: 1px solid var(--clr-gray-light);
+            font-family: var(--font-body);
+        }
+
+        .remove-btn {
+            background: none;
+            border: none;
+            color: var(--clr-danger);
+            cursor: pointer;
+            font-size: 1.2rem;
+            padding: 10px;
+        }
+
+        .cart-summary {
+            width: 350px;
+            background: var(--clr-white);
+            padding: 30px;
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+            position: sticky;
+            top: 100px;
+            flex-shrink: 0;
+        }
+
+        .summary-title {
+            font-family: var(--font-heading);
+            font-size: 1.5rem;
+            margin-bottom: 20px;
+            border-bottom: 2px solid var(--clr-gray-light);
+            padding-bottom: 10px;
+        }
+
+        .summary-row {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 15px;
+            font-size: 1rem;
+        }
+
+        .summary-row.total {
+            font-size: 1.2rem;
+            font-weight: 600;
+            border-top: 2px solid var(--clr-gray-light);
+            padding-top: 15px;
+            margin-top: 15px;
+            color: var(--clr-charcoal);
+        }
+
+        .empty-cart-msg {
+            text-align: center;
+            padding: 50px 0;
+            font-size: 1.2rem;
+            color: var(--clr-gray);
+        }
+
+        /* Mock Checkout Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.6);
+            z-index: 2000;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .modal.active {
+            display: flex;
+        }
+
+        .modal-content {
+            background: var(--clr-white);
+            padding: 40px;
+            border-radius: var(--radius);
+            max-width: 500px;
+            width: 90%;
+            position: relative;
+        }
+
+        .close-modal {
+            position: absolute;
+            top: 15px;
+            right: 20px;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: var(--clr-gray);
+        }
+
+        .payment-icons {
+            display: flex;
+            gap: 10px;
+            margin-top: 10px;
+            font-size: 2rem;
+            color: #555;
+        }
+
+        @media (max-width: 992px) {
+            .cart-container {
+                flex-direction: column;
+            }
+
+            .cart-summary {
+                width: 100%;
+                position: static;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Header / Nav -->
+    <header class="navbar">
+        <div class="container nav-content">
+            <a href="index.html" class="logo">Aura Royal Sparkle</a>
+            <nav class="nav-links">
+                <a href="index.html">Home</a>
+                <a href="shop.html">Shop</a>
+                <a href="track.html">Track Order</a>
+                <a href="admin.html">Admin</a>
+            </nav>
+            <div class="nav-icons">
+                <a href="auth.html" title="Login/Register"><i class="fa-regular fa-user"></i></a>
+                <a href="cart.html" class="active" title="Cart"><i class="fa-solid fa-bag-shopping"></i> <span
+                        class="cart-count">0</span></a>
+            </div>
+            <div class="mobile-menu-btn">
+                <i class="fa-solid fa-bars"></i>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="container">
+        <h1 class="section-title mt-2">Shopping Bag</h1>
+
+        <div class="cart-container" id="cart-wrapper">
+            <!-- Rendered via JS -->
+        </div>
+
+    </main>
+
+    <!-- Checkout Modal (Mock Payment Gateway) -->
+    <div class="modal" id="checkout-modal">
+        <div class="modal-content">
+            <span class="close-modal" id="close-checkout">&times;</span>
+            <h2 class="mb-1" style="font-family: var(--font-heading)">Secure Checkout</h2>
+            <p class="mb-2 text-muted">Please provide your shipping and payment details.</p>
+
+            <form id="checkout-form">
+                <h4 class="mb-1">Shipping Details</h4>
+                <div class="form-group">
+                    <input type="text" id="chk-address" class="form-control" placeholder="Full Address" required>
+                </div>
+
+                <h4 class="mb-1 mt-2">Payment Info (Secure)</h4>
+                <div class="payment-icons mb-1">
+                    <i class="fa-brands fa-cc-visa"></i>
+                    <i class="fa-brands fa-cc-mastercard"></i>
+                    <i class="fa-brands fa-cc-amex"></i>
+                </div>
+                <div class="form-group">
+                    <input type="text" class="form-control" placeholder="Card Number (Mock)" required>
+                </div>
+                <div class="flex gap-1 mb-2">
+                    <input type="text" class="form-control" placeholder="MM/YY" required>
+                    <input type="text" class="form-control" placeholder="CVC" required>
+                </div>
+
+                <button type="submit" class="btn btn-primary btn-full">Pay Now - <span
+                        id="modal-pay-amount"></span></button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer mt-2">
+        <div class="container footer-content">
+            <div class="footer-col">
+                <h3>Aura Royal Sparkle</h3>
+                <p>Curating timeless elegance and unparalleled craftsmanship for those who appreciate the finer things
+                    in life.</p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 Aura Royal Sparkle Jewellery. All Rights Reserved.</p>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="js/app.js"></script>
+    <script src="js/cart.js"></script>
+</body>
+
+</html>

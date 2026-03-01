@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aura Royal Sparkle Jewellery</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <!-- FontAwesome icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- CSS -->
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <!-- Header / Nav -->
+    <header class="navbar">
+        <div class="container nav-content">
+            <a href="index.html" class="logo">Aura Royal Sparkle</a>
+            <nav class="nav-links">
+                <a href="index.html" class="active">Home</a>
+                <a href="shop.html">Shop</a>
+                <a href="track.html">Track Order</a>
+                <a href="admin.html">Admin</a>
+            </nav>
+            <div class="nav-icons">
+                <a href="auth.html" title="Login/Register"><i class="fa-regular fa-user"></i></a>
+                <a href="cart.html" title="Cart"><i class="fa-solid fa-bag-shopping"></i> <span class="cart-count">0</span></a>
+            </div>
+            <div class="mobile-menu-btn">
+                <i class="fa-solid fa-bars"></i>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main>
+        <!-- Hero Section -->
+        <section class="hero">
+            <div class="container hero-content">
+                <h1>Elegance in Every Sparkle</h1>
+                <p>Discover our exquisite collection of premium jewellery, crafted to perfection for your moments.</p>
+                <a href="shop.html" class="btn btn-primary">Explore Collection</a>
+            </div>
+            <div class="hero-overlay"></div>
+        </section>
+        
+        <!-- Featured Categories -->
+        <section class="section categories">
+            <div class="container">
+                <h2 class="section-title">Shop by Category</h2>
+                <div class="category-grid">
+                    <div class="category-card" style="background-image: url('https://placehold.co/400x500/1A1A1A/D4Af37?text=Necklaces');">
+                        <div class="category-info">
+                            <h3>Necklaces</h3>
+                            <a href="shop.html?category=necklaces" class="link-btn">Shop Now</a>
+                        </div>
+                    </div>
+                    <div class="category-card" style="background-image: url('https://placehold.co/400x500/1A1A1A/D4Af37?text=Rings');">
+                        <div class="category-info">
+                            <h3>Rings</h3>
+                            <a href="shop.html?category=rings" class="link-btn">Shop Now</a>
+                        </div>
+                    </div>
+                    <div class="category-card" style="background-image: url('https://placehold.co/400x500/1A1A1A/D4Af37?text=Earrings');">
+                        <div class="category-info">
+                            <h3>Earrings</h3>
+                            <a href="shop.html?category=earrings" class="link-btn">Shop Now</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Featured Products -->
+        <section class="section featured-products">
+            <div class="container">
+                <h2 class="section-title">New Arrivals</h2>
+                <div class="product-grid" id="featured-products-container">
+                    <!-- Products injected via JS -->
+                </div>
+                <div class="text-center" style="margin-top: 2rem;">
+                    <a href="shop.html" class="btn btn-outline">View All Products</a>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container footer-content">
+            <div class="footer-col">
+                <h3>Aura Royal Sparkle</h3>
+                <p>Curating timeless elegance and unparalleled craftsmanship for those who appreciate the finer things in life.</p>
+                <div class="social-links">
+                    <a href="#"><i class="fa-brands fa-instagram"></i></a>
+                    <a href="#"><i class="fa-brands fa-facebook"></i></a>
+                    <a href="#"><i class="fa-brands fa-pinterest"></i></a>
+                </div>
+            </div>
+            <div class="footer-col">
+                <h4>Quick Links</h4>
+                <a href="index.html">Home</a>
+                <a href="shop.html">Shop</a>
+                <a href="auth.html">My Account</a>
+                <a href="track.html">Track Order</a>
+            </div>
+            <div class="footer-col">
+                <h4>Customer Care</h4>
+                <a href="#">Contact Us</a>
+                <a href="#">Shipping & Returns</a>
+                <a href="#">Ring Sizing Guide</a>
+                <a href="#">FAQ</a>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 Aura Royal Sparkle Jewellery. All Rights Reserved.</p>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="js/app.js"></script>
+    <script src="js/home.js"></script>
+</body>
+</html>

@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shop Collection - Aura Royal Sparkle</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700&family=Montserrat:wght@300;400;500;600&display=swap"
+        rel="stylesheet">
+    <!-- FontAwesome icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- CSS -->
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        .shop-header {
+            text-align: center;
+            padding: 60px 0;
+            background-color: var(--clr-charcoal);
+            color: var(--clr-white);
+        }
+
+        .shop-header h1 {
+            color: var(--clr-gold);
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+
+        .shop-container {
+            display: flex;
+            gap: 40px;
+            padding: 40px 0;
+        }
+
+        .sidebar {
+            width: 250px;
+            flex-shrink: 0;
+        }
+
+        .filter-group {
+            margin-bottom: 30px;
+        }
+
+        .filter-title {
+            font-family: var(--font-heading);
+            font-size: 1.2rem;
+            margin-bottom: 15px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid var(--clr-gray-light);
+        }
+
+        .filter-list {
+            list-style: none;
+        }
+
+        .filter-list li {
+            margin-bottom: 10px;
+        }
+
+        .filter-list a {
+            color: var(--clr-gray);
+            cursor: pointer;
+        }
+
+        .filter-list a:hover,
+        .filter-list a.active {
+            color: var(--clr-gold);
+        }
+
+        .shop-content {
+            flex-grow: 1;
+        }
+
+        .shop-controls {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+            padding-bottom: 15px;
+            border-bottom: 1px solid var(--clr-gray-light);
+        }
+
+        @media (max-width: 768px) {
+            .shop-container {
+                flex-direction: column;
+            }
+
+            .sidebar {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Header / Nav -->
+    <header class="navbar">
+        <div class="container nav-content">
+            <a href="index.html" class="logo">Aura Royal Sparkle</a>
+            <nav class="nav-links">
+                <a href="index.html">Home</a>
+                <a href="shop.html" class="active">Shop</a>
+                <a href="track.html">Track Order</a>
+                <a href="admin.html">Admin</a>
+            </nav>
+            <div class="nav-icons">
+                <a href="auth.html" title="Login/Register"><i class="fa-regular fa-user"></i></a>
+                <a href="cart.html" title="Cart"><i class="fa-solid fa-bag-shopping"></i> <span
+                        class="cart-count">0</span></a>
+            </div>
+            <div class="mobile-menu-btn">
+                <i class="fa-solid fa-bars"></i>
+            </div>
+        </div>
+    </header>
+
+    <!-- Page Header -->
+    <div class="shop-header">
+        <div class="container">
+            <h1>Our Collection</h1>
+            <p>Elegance refined. Explore our luxurious creations.</p>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <main class="container shop-container">
+
+        <!-- Sidebar Filters -->
+        <aside class="sidebar">
+            <div class="filter-group">
+                <h3 class="filter-title">Categories</h3>
+                <ul class="filter-list" id="category-filter">
+                    <li><a data-category="all" class="active">All Jewellery</a></li>
+                    <li><a data-category="necklaces">Necklaces</a></li>
+                    <li><a data-category="rings">Rings</a></li>
+                    <li><a data-category="earrings">Earrings</a></li>
+                    <li><a data-category="bracelets">Bracelets</a></li>
+                </ul>
+            </div>
+        </aside>
+
+        <!-- Product Grid Area -->
+        <div class="shop-content">
+            <div class="shop-controls">
+                <div id="product-count">Showing all products</div>
+                <div>
+                    <!-- Simple sort mock -->
+                    <select class="form-control" style="width: auto;" id="sort-select">
+                        <option value="default">Default Sorting</option>
+                        <option value="price-low">Price: Low to High</option>
+                        <option value="price-high">Price: High to Low</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="product-grid" id="full-product-grid">
+                <!-- Products dynamically injected here -->
+            </div>
+        </div>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer mt-2">
+        <div class="container footer-content">
+            <div class="footer-col">
+                <h3>Aura Royal Sparkle</h3>
+                <p>Curating timeless elegance and unparalleled craftsmanship for those who appreciate the finer things
+                    in life.</p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 Aura Royal Sparkle Jewellery. All Rights Reserved.</p>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="js/app.js"></script>
+    <script src="js/shop.js"></script>
+</body>
+
+</html>

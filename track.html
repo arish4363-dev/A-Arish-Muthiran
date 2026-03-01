@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Track Order - Aura Royal Sparkle</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700&family=Montserrat:wght@300;400;500;600&display=swap"
+        rel="stylesheet">
+    <!-- FontAwesome icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- CSS -->
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        .track-container {
+            max-width: 600px;
+            margin: 60px auto;
+            background: var(--clr-white);
+            padding: 40px;
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+            text-align: center;
+        }
+
+        .track-input-group {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 30px;
+        }
+
+        .track-input-group .form-control {
+            flex-grow: 1;
+        }
+
+        .order-result {
+            display: none;
+            text-align: left;
+            margin-top: 30px;
+            padding-top: 30px;
+            border-top: 1px solid var(--clr-gray-light);
+        }
+
+        .order-result.active {
+            display: block;
+        }
+
+        .status-timeline {
+            display: flex;
+            justify-content: space-between;
+            position: relative;
+            margin: 40px 0;
+            padding: 0 20px;
+        }
+
+        .status-timeline::before {
+            content: '';
+            position: absolute;
+            top: 15px;
+            left: 40px;
+            right: 40px;
+            height: 2px;
+            background: var(--clr-gray-light);
+            z-index: 1;
+        }
+
+        .status-step {
+            position: relative;
+            z-index: 2;
+            text-align: center;
+            width: 80px;
+        }
+
+        .status-icon {
+            width: 30px;
+            height: 30px;
+            background: var(--clr-gray-light);
+            color: var(--clr-white);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 10px;
+            font-size: 0.8rem;
+        }
+
+        .status-step.active .status-icon {
+            background: var(--clr-gold);
+        }
+
+        .status-step.completed .status-icon {
+            background: var(--clr-success);
+        }
+
+        .status-label {
+            font-size: 0.8rem;
+            font-weight: 500;
+            color: var(--clr-gray);
+        }
+
+        .status-step.active .status-label,
+        .status-step.completed .status-label {
+            color: var(--clr-charcoal);
+        }
+
+        .order-details-card {
+            background: var(--clr-cream);
+            padding: 20px;
+            border-radius: var(--radius);
+        }
+
+        .order-item-list {
+            margin-top: 15px;
+            border-top: 1px solid var(--clr-gray-light);
+            padding-top: 15px;
+        }
+
+        .order-item {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 10px;
+            font-size: 0.9rem;
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Header / Nav -->
+    <header class="navbar">
+        <div class="container nav-content">
+            <a href="index.html" class="logo">Aura Royal Sparkle</a>
+            <nav class="nav-links">
+                <a href="index.html">Home</a>
+                <a href="shop.html">Shop</a>
+                <a href="track.html" class="active">Track Order</a>
+                <a href="admin.html">Admin</a>
+            </nav>
+            <div class="nav-icons">
+                <a href="auth.html" title="Login/Register"><i class="fa-regular fa-user"></i></a>
+                <a href="cart.html" title="Cart"><i class="fa-solid fa-bag-shopping"></i> <span
+                        class="cart-count">0</span></a>
+            </div>
+            <div class="mobile-menu-btn">
+                <i class="fa-solid fa-bars"></i>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="container">
+
+        <div class="track-container">
+            <h1 class="mb-1" style="font-family: var(--font-heading)">Track Your Order</h1>
+            <p class="text-muted mb-2">Enter your Order ID to check the current status of your shipment.</p>
+
+            <form id="track-form" class="track-input-group">
+                <input type="text" id="track-id" class="form-control" placeholder="e.g. ORD-1A2B3C" required>
+                <button type="submit" class="btn btn-primary">Track</button>
+            </form>
+
+            <div id="track-msg"></div>
+
+            <div class="order-result" id="order-result">
+                <h3 class="mb-1">Order Details: <span id="res-ord-id" style="color: var(--clr-gold);"></span></h3>
+
+                <div class="status-timeline">
+                    <div class="status-step" id="step-processing">
+                        <div class="status-icon"><i class="fa-solid fa-box"></i></div>
+                        <div class="status-label">Processing</div>
+                    </div>
+                    <div class="status-step" id="step-shipped">
+                        <div class="status-icon"><i class="fa-solid fa-truck"></i></div>
+                        <div class="status-label">Shipped</div>
+                    </div>
+                    <div class="status-step" id="step-delivered">
+                        <div class="status-icon"><i class="fa-solid fa-check"></i></div>
+                        <div class="status-label">Delivered</div>
+                    </div>
+                </div>
+
+                <div class="order-details-card">
+                    <p><strong>Date:</strong> <span id="res-date"></span></p>
+                    <p><strong>Shipping To:</strong> <span id="res-address"></span></p>
+                    <p><strong>Total Amount:</strong> <span id="res-total"></span></p>
+
+                    <div class="order-item-list" id="res-items">
+                        <!-- Items rendered here -->
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer mt-2">
+        <div class="container footer-content">
+            <div class="footer-col">
+                <h3>Aura Royal Sparkle</h3>
+                <p>Curating timeless elegance and unparalleled craftsmanship for those who appreciate the finer things
+                    in life.</p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 Aura Royal Sparkle Jewellery. All Rights Reserved.</p>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="js/app.js"></script>
+    <script src="js/track.js"></script>
+</body>
+
+</html>
